@@ -141,6 +141,7 @@ var buildInstructions = function (taskTimeline_var) {
 	if_respForYellowPlanet = {
 		timeline: [respForYellowPlanetMsg],
 		conditional_function: function (data) {
+			return false
 			let prev_data = jsPsych.data.get().last(1).values()[0];
 			if (prev_data.stimType == 'planet_yellow') {
 				let keys_pressed = prev_data.keyPressSummary.map(x => x.key_pressed)

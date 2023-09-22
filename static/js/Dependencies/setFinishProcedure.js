@@ -2,7 +2,7 @@ var buildFinishProcedure = function () {
 
   var endProcedureSlide = {
     type: 'html-keyboard-response',
-    stimulus: '<div>The demo is done.</div>',
+    stimulus: '<div>This demo part is done.</div>',
     choices: jsPsych.NO_KEYS,
     data: { label: "all_done" },
   };

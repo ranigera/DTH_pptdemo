@@ -33,6 +33,11 @@ var instructions_page = 1;
 if (window.location.search.indexOf('page') > -1) {
 	instructions_page = Number(getQueryVariable('page'));
 }
+// changes settings.n_instruction_pages to the one in the url if it exists: (will look like this: ?to_page=5)
+if (window.location.search.indexOf('to_page') > -1) {
+	settings.n_instruction_pages = Number(getQueryVariable('to_page'));
+}
+// the whole url will look like this: ?page=2&to_page=5
 var timesGoingOverInstructions = 0;
 var testPassed;
 var durationToDisableInstructionsButtons = 0
@@ -610,7 +615,7 @@ var buildInstructions = function (taskTimeline_var) {
 		data: { label: 'post_test_message' },
 		type: 'postTestMessage',
 		trial_duration: undefined, // no time limit
-		button_label_next: 'Continue',
+		button_label_next: 'Repeat',
 		page: '',
 		on_start: function (trial) {
 			timesGoingOverInstructions++
@@ -639,9 +644,10 @@ var buildInstructions = function (taskTimeline_var) {
 	// SET THE MAIN LOOP OF THE TUTORIAL:
 	//------------------------------------------------------
 	completeTutorialLoop = {
-		timeline: [instructionsLoop, get_ready_for_the_test, testQuestionsSequenceManager, post_test_message],
+		timeline: [instructionsLoop],
 		//timeline: [instructionsLoop, get_ready_for_the_test, testQuestionsSequenceManager, post_test_message],
 		loop_function: function (data) {
+			return false
 			if (!testPassed) {
 				return true;
 			} else {

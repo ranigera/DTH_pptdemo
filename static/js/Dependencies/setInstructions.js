@@ -37,7 +37,7 @@ if (window.location.search.indexOf('page') > -1) {
 if (window.location.search.indexOf('to_page') > -1) {
 	settings.n_instruction_pages = Number(getQueryVariable('to_page'));
 }
-// the whole url will look like this: ?page=2&to_page=5
+
 var timesGoingOverInstructions = 0;
 var testPassed;
 var durationToDisableInstructionsButtons = 0

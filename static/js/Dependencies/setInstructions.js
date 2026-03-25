@@ -163,9 +163,9 @@ var buildInstructions = function (taskTimeline_var) {
 	// generate/adjust demo task components
 	var task_SRO_instructions = Object.assign({}, task_SRO)
 	task_SRO_instructions.data = { label: "task_SRO_demo1" }
-	task_SRO_instructions.response_ends_trial = true
-	task_SRO_instructions.trial_duration = 7200
-	task_SRO_instructions.minOutcomePresentatinoTime = 1000
+	// task_SRO_instructions.response_ends_trial = true
+	// task_SRO_instructions.trial_duration = 7200
+	// task_SRO_instructions.minOutcomePresentatinoTime = 1000
 	settings.integratedDemoTimeLineVariables[integratedDemoTrialsPoints[demo_ind - 1]].map((x) => {
 		Object.assign(x, {
 			blockNum: 0,
